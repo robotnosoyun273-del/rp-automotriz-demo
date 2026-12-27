@@ -1,0 +1,8 @@
+images/raw_scrape/
+.DS_Store
+Thumbs.db
+*.log
+
+NOTAS-INTERNAS.md
+README.md
+.git
