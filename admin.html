@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#18181a">
+    <title>Panel del lote</title>
+    <!-- El logo, los colores y las tipografías del lote se toman de js/config-v2.js -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css?v=3">
+</head>
+
+<body>
+    <section id="lock" class="lock" hidden aria-labelledby="lock-title">
+        <form id="lock-form">
+            <div class="lock-logo" data-logo></div>
+            <h1 id="lock-title">Escribe tu PIN</h1>
+            <label class="sr" for="pin">PIN</label>
+            <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" maxlength="16" required>
+            <p id="pin-error" class="form-error" role="alert"></p>
+            <button type="submit" class="btn btn-main">Entrar</button>
+            <a href="index.html">Ir a la página del lote</a>
+        </form>
+    </section>
+
+    <div class="shell" id="shell">
+        <a class="skip" href="#view" onclick="event.preventDefault();document.getElementById('view').focus()">Ir al contenido</a>
+        <aside class="side">
+            <a class="side-logo" href="#inicio" data-logo aria-label="Inicio"></a>
+            <nav id="side-nav" aria-label="Secciones del panel"></nav>
+            <div class="side-foot">
+                <a href="index.html" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>Ver mi página</a>
+                <button type="button" id="btn-lock" data-act="lock" hidden><span class="material-symbols-outlined" aria-hidden="true">lock</span>Bloquear panel</button>
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <a class="topbar-logo" href="#inicio" data-logo aria-label="Inicio"></a>
+                <div class="global-search">
+                    <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                    <label class="sr" for="global-search">Buscar clientes, autos o citas</label>
+                    <input type="search" id="global-search" data-input="global-search" placeholder="Buscar clientes, autos o citas" autocomplete="off">
+                    <kbd>Ctrl K</kbd>
+                    <div id="search-results" class="search-results" hidden></div>
+                </div>
+                <button type="button" class="btn btn-main" data-act="nuevo"><span class="material-symbols-outlined" aria-hidden="true">add</span>Nuevo</button>
+            </header>
+            <main id="view" tabindex="-1"></main>
+        </div>
+        <nav class="tab-bar" id="tab-bar" aria-label="Navegación en celular"></nav>
+    </div>
+
+    <div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+
+    <script src="js/config-v2.js?v=3"></script>
+    <script src="js/data-service.js?v=3"></script>
+    <script src="js/admin.js?v=3"></script>
+    <script src="js/admin-crm.js?v=3"></script>
+    <script src="js/admin-ajustes.js?v=3"></script>
+</body>
+
+</html>
